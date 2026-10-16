@@ -1,0 +1,21 @@
+# PRB file for 24 tetrodes
+#
+# Dec 2017
+# Brendan Hasz
+# haszx010@umn.edu
+# David Redish Lab, University of Minnesota Twin Cities
+
+
+channel_groups = {
+    # Shank index.
+    s: {
+        # List of channels to keep for spike detection
+        'channels': list(range(s*4,(s+1)*4)),
+
+        # Adjacency graph
+        'graph': [(s*4, s*4+c) for c in range(1,4)],
+
+        # 2D positions of the channels
+        'geometry': {s*4+c: (0,s+0.01*c) for c in range(4)}
+    } for s in range(24)
+}

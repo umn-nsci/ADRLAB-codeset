@@ -1,0 +1,6 @@
+function testFeeder(self, feederNumber, nP)
+
+ self.arduinoObject.FireFeeder(...
+                    self.RR1_Feeder_Numbers(feederNumber), ...
+                    nP);
+end

@@ -1,0 +1,32 @@
+# Matlab autosaves
+*.asv
+
+# Compiled Mex files
+
+# Data files
+*.dat
+*.csv
+*.mat
+*.zip
+*.7z
+*.hdf
+*.hdf5
+*.avi
+
+# Processed neural data files
+*.t
+*._t
+*.clusters
+*.clu
+*.fd
+
+# Neuralynx raw data files
+*.ntt
+*.ncs
+*.nev
+
+# Intan neural data files
+*.rhd
+*.dat
+*.spikes
+*.lfp
