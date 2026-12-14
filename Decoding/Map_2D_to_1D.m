@@ -28,11 +28,11 @@ classdef Map_2D_to_1D < handle
                 
                 options.x_min = min(sd.x.data);
                 options.x_max = max(sd.x.data);
-                options.x_bins = 32;
+                options.x_bins = 64;
                 
                 options.y_min = min(sd.y.data);
                 options.y_max = max(sd.y.data);
-                options.y_bins = 32;
+                options.y_bins = 64;
             end
             
             % remove nans from x and y
@@ -66,12 +66,13 @@ classdef Map_2D_to_1D < handle
             
             % connectivity and distances
             C = graph(zk(1:(end-1)), zk(2:end));
-            D = nan(nK);
-            for iD = 1:nK
-                for jD = 1:nK
-                    [~,D(iD,jD)] = shortestpath(C, iD, jD);
-                end
-            end
+            D = distances(C);  % Much much faster - ADR 2026-12-12
+            %D = nan(nK);
+            % for iD = 1:nK
+            %     for jD = 1:nK
+            %         [~,D(iD,jD)] = shortestpath(C, iD, jD);
+            %     end
+            % end
             
             self.k = k;
             self.xb = xb;
