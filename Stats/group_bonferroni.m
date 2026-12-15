@@ -21,7 +21,7 @@ arguments
     b
 
     options.x = 1:size(a,2);
-    options.nBins = floor(size(a,2)/5);
+    options.nBins = size(a,2);
 
     options.comparison_function {mustBeMember(options.comparison_function, ["ranksum", "ttest2"])} = "ranksum";
     options.FDR_method {mustBeMember(options.FDR_method, ["bonferroni", "benjamini-hochberg", "storey-q"])} = "storey-q";
