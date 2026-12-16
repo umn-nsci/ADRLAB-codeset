@@ -45,7 +45,11 @@ p_raw = nan(options.nBins,1);
 switch options.comparison_function
     case "ranksum"
         for iX = 1:size(muA,2)
-            p_raw(iX) = ranksum(muA(:,iX), muB(:,iX));
+            if all(isnan(muA(:,iX)) | all(isnan(muB(:,iX))))
+                p_raw(iX) = 1;
+            else
+                p_raw(iX) = ranksum(muA(:,iX), muB(:,iX));
+            end
         end
     case "ttest2"
         [~,p_raw] = ttest2(muA, muB);
