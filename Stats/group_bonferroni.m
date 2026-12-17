@@ -13,8 +13,9 @@ function [p_adj, c, p_raw] = group_bonferroni(a, b, options)
 %  x = x values of data (assumed to be 1:n)
 %  nBins = assumed to be n/5
 %  comparison_function = "ranksum" or "ttest2"
-%  FDR_method = "bonferroni", "benjamini-hochberg", "storey-q" 
-% Note, benjamin-hochberg and storey-q require the bioinformatics toolbox
+%  FDR_method = "bonferroni", "benjamini-hochberg", "bh-bioinformatics", "storey-q" 
+% Note, benjamini-hochberg and bh-bioinformatics should produce identical answers
+% Note, bh-bioinformatics and storey-q require the bioinformatics toolbox
 
 arguments
     a 
@@ -24,7 +25,7 @@ arguments
     options.nBins = size(a,2);
 
     options.comparison_function {mustBeMember(options.comparison_function, ["ranksum", "ttest2"])} = "ranksum";
-    options.FDR_method {mustBeMember(options.FDR_method, ["bonferroni", "benjamini-hochberg", "storey-q"])} = "storey-q";
+    options.FDR_method {mustBeMember(options.FDR_method, ["bonferroni", "benjamini-hochberg", "bh-bioinformatics", "storey-q"])} = "storey-q";
 end
 
 assert(size(a,2)==size(b,2));
@@ -57,17 +58,19 @@ switch options.comparison_function
         error("Unknown function to use.");
 end
 
-switch options.FDR_method
-    case "bonferroni"
-        p_adj = min(p_raw * sum(~isnan(p_raw(:))),1);
-    case "benjamini-hochberg"
-        p_adj = mafdr(p_raw, 'BHFDR', true);
-    case "storey-q"
-        assert(sum(~isnan(p_raw)) > 200); % this doesn't work with too few samples
-        [~,p_adj] = mafdr(p_raw);
-    otherwise
-        error("Unknown FDR method to use")
-end
+p_adj = adjust_p_for_multiple_comparisons(p_raw, FDR_method = options.FDR_method);
+
+% switch options.FDR_method
+%     case "bonferroni"
+%         p_adj = min(p_raw * sum(~isnan(p_raw(:))),1);
+%     case "benjamini-hochberg"
+%         p_adj = mafdr(p_raw, 'BHFDR', true);
+%     case "storey-q"
+%         assert(sum(~isnan(p_raw)) > 200); % this doesn't work with too few samples
+%         [~,p_adj] = mafdr(p_raw);
+%     otherwise
+%         error("Unknown FDR method to use")
+% end
 
 end
 
