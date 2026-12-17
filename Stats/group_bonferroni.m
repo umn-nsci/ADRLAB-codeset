@@ -63,7 +63,7 @@ switch options.FDR_method
     case "benjamini-hochberg"
         p_adj = mafdr(p_raw, 'BHFDR', true);
     case "storey-q"
-        assert(length(p_raw) > 200); % this doesn't work with too few samples
+        assert(sum(~isnan(p_raw)) > 200); % this doesn't work with too few samples
         [~,p_adj] = mafdr(p_raw);
     otherwise
         error("Unknown FDR method to use")
