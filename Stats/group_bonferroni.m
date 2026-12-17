@@ -46,7 +46,7 @@ switch options.comparison_function
     case "ranksum"
         for iX = 1:size(muA,2)
             if all(isnan(muA(:,iX)) | all(isnan(muB(:,iX))))
-                p_raw(iX) = 1;
+                p_raw(iX) = nan;
             else
                 p_raw(iX) = ranksum(muA(:,iX), muB(:,iX));
             end
@@ -64,7 +64,7 @@ switch options.FDR_method
         p_adj = mafdr(p_raw, 'BHFDR', true);
     case "storey-q"
         assert(length(p_raw) > 200); % this doesn't work with too few samples
-        p_adj = mafdr(p_raw);
+        [~,p_adj] = mafdr(p_raw);
     otherwise
         error("Unknown FDR method to use")
 end
