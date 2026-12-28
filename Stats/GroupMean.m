@@ -1,4 +1,4 @@
-function [mu, C, se, sd] = GroupMean(y, x, varargin)
+function [mu, C, se, sd] = GroupMean(y, x, options)
 
 % [mu, C, se, sd] = GroupMean(x, y, varargs)
 %
@@ -13,11 +13,15 @@ function [mu, C, se, sd] = GroupMean(y, x, varargin)
 
 % ADR 2022-01-04 now works with nans.
 
-nBins = 10;
-xrange = [nanmin(x(:)) nanmax(x(:))];
-varargin = process_varargin(varargin);
+arguments
+    y (1,:) double;
+    x (1,:) double;
 
-E = linspace(xrange(1), xrange(2), nBins+1);
+    options.nBins = 10;
+    options.xrange = [nanmin(x(:)) nanmax(x(:))];
+end
+
+E = linspace(options.xrange(1), options.xrange(2), options.nBins+1);
 k = ~isnan(x) & ~isnan(y);
 x=x(k); y = y(k);
 x=x(:); y = y(:);
