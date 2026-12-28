@@ -32,11 +32,18 @@ assert(size(a,2)==size(b,2));
 nA = size(a,1);
 nB = size(b,1);
 
-for iA = 1:nA
-    [muA(iA,:), cA] = GroupMean(a(iA,:), options.x, 'nBins', options.nBins);
-end
-for iB = 1:nB
-    [muB(iB,:), cB] = GroupMean(b(iB,:), options.x, 'nBins', options.nBins);
+if options.nBins == numel(options.x)
+    muA = a; cA = options.x;
+    muB = b; cB = options.x;
+elseif options.nBins < numel(options.x)
+    for iA = 1:nA
+        [muA(iA,:), cA] = GroupMean(a(iA,:), options.x, 'nBins', options.nBins);
+    end
+    for iB = 1:nB
+        [muB(iB,:), cB] = GroupMean(b(iB,:), options.x, 'nBins', options.nBins);
+    end
+else
+    error("nBins must be <= length(x)");
 end
 assert(all(cA==cB));
 
